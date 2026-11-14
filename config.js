@@ -1,14 +1,14 @@
-// Edit these to match your NestJS backend. Loaded directly by background.js
-// (importScripts) and offscreen.html (<script>), so no build step is needed —
-// just edit this file and click Reload on chrome://extensions.
+// Edit these to match your Google Meet Engagement Wrapper backend. Loaded directly
+// by background.js (importScripts) and offscreen.html (<script>), so no build step
+// is needed — just edit this file and click Reload on chrome://extensions.
 
 const CONFIG = {
   // TESTING ONLY: skip Google sign-in and use a fake user, so you can test the
   // capture pipeline before the OAuth client ID is set up. Keep false in production.
   DEV_SKIP_LOGIN: false,
 
-  // Base URL of your backend (no trailing slash). Use https in production.
-  BACKEND_BASE_URL: "https://engagement-analysis-system.vercel.app",
+  // Base URL of your Google Meet wrapper backend (no trailing slash). Use https in production.
+  BACKEND_BASE_URL: "https://google-meet-engagement-analysis-wrapper.vercel.app",
 
   // One POST per window (16 frames + 16 landmark sets). Align with your controller routes.
   FRAMES_ENDPOINT: "/engagement/frames",
