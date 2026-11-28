@@ -13,6 +13,7 @@ const elError = document.getElementById("error-box");
 const elAuthError = document.getElementById("auth-error");
 const elSaveHint = document.getElementById("save-hint");
 const btnSave = document.getElementById("btn-save");
+const btnDashboard = document.getElementById("btn-dashboard");
 const btnEnableCamera = document.getElementById("btn-enable-camera");
 const btnTheme = document.getElementById("btn-theme");
 
@@ -31,6 +32,13 @@ if (btnTheme) {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
     chrome.storage.local.set({ theme: next });
+  });
+}
+
+if (btnDashboard) {
+  btnDashboard.addEventListener("click", () => {
+    const url = (typeof CONFIG !== "undefined" && CONFIG.DASHBOARD_URL) || "http://localhost:3000";
+    chrome.tabs.create({ url });
   });
 }
 
@@ -271,6 +279,7 @@ btnSave.addEventListener("click", async () => {
       }
       elRecording.textContent = "Saved";
       elRecording.className = "status-value ok";
+      elSaveHint.textContent = "Session saved! Open the dashboard to view your engagement report.";
     });
   });
 });
