@@ -4,11 +4,10 @@
 
 const CONFIG = {
   // Base URL of your Google Meet wrapper backend (no trailing slash). Use https in production.
-  BACKEND_BASE_URL: "https://google-meet-engagement-analysis-wrapper.vercel.app",
+  BACKEND_BASE_URL: "https://google-meet-engagement-analysis-wra.vercel.app",
 
   // URL of the Analytics Dashboard opened by the "Open dashboard" button in popup.html.
-  // Update this to your deployed Vercel dashboard URL once hosted.
-  DASHBOARD_URL: "http://localhost:3000",
+  DASHBOARD_URL: "https://meeting-dashboard-two-omega.vercel.app",
 
   // Backend route bases.
   FRAMES_ENDPOINT: "/engagement/frames",

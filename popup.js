@@ -163,7 +163,7 @@ document.addEventListener("visibilitychange", () => {
 
 // ---------- Dashboard Link ----------
 btnDashboard.addEventListener("click", () => {
-  const url = (typeof CONFIG !== "undefined" && CONFIG.DASHBOARD_URL) || "http://localhost:3000";
+  const url = (typeof CONFIG !== "undefined" && CONFIG.DASHBOARD_URL) || "https://meeting-dashboard-two-omega.vercel.app";
   chrome.tabs.create({ url });
 });
 

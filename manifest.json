@@ -34,7 +34,7 @@
   ],
   "host_permissions": [
     "https://meet.google.com/*",
-    "https://google-meet-engagement-analysis-wrapper.vercel.app/*",
+    "https://google-meet-engagement-analysis-wra.vercel.app/*",
     "https://*.vercel.app/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
