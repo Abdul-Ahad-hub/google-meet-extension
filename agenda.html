@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Agenda Planner — Meet Engagement</title>
+  <link rel="stylesheet" href="agenda.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="card">
+      <header class="header">
+        <div class="header-left">
+          <div class="logo-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+              <path fill="#00832D" d="M27 24l10.5 12V12L27 24z"/>
+              <path fill="#0066DA" d="M6 31.5V36c0 2.2 1.8 4 4 4h17v-8.5H6z"/>
+              <path fill="#E94235" d="M27 12H10c-2.2 0-4 1.8-4 4v15.5l21-19.5z"/>
+              <path fill="#2684FC" d="M27 24v16h3.5c1.3 0 2.5-.6 3.3-1.7L41 28.5c1.3-1.8 1.3-4.2 0-6l-7.2-9.8C33 11.6 31.8 11 30.5 11H27v13z"/>
+              <path fill="#00AC47" d="M37.5 12L27 24V12h10.5z"/>
+              <path fill="#FFBA00" d="M6 16.5v15h21V12H10c-2.2 0-4 1.8-4 4.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Meeting Agenda Planner</h1>
+            <div id="meeting-context" class="context-pill">Draft for your next hosted meeting</div>
+          </div>
+        </div>
+
+        <button
+          id="btn-theme"
+          class="theme-toggle"
+          type="button"
+          title="Toggle dark appearance"
+          aria-label="Toggle dark appearance"
+        >
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="info-banner">
+        <svg class="info-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        <p>
+          Minutes count from <strong>0</strong> when you click <strong>Start analysis</strong> in Google Meet (e.g., <strong>0–10 min</strong> = first 10 minutes). During a call, you can also click <strong>Next topic</strong> in the extension if a section finishes early or runs over.
+        </p>
+      </div>
+
+      <section class="section">
+        <div class="section-row">
+          <span class="section-label">1-click templates</span>
+          <div class="chip-row" aria-label="Agenda templates">
+            <button class="chip-btn preset-btn" type="button" data-preset="orientation">Orientation &amp; Onboarding</button>
+            <button class="chip-btn preset-btn" type="button" data-preset="standup">Team Standup</button>
+            <button class="chip-btn preset-btn" type="button" data-preset="allhands">All-Hands</button>
+            <button class="chip-btn preset-btn" type="button" data-preset="workshop">Workshop / Lecture</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline-section" class="timeline-card hidden">
+        <div class="timeline-header">
+          <span class="section-label">Timeline preview</span>
+          <span id="total-duration-badge" class="duration-badge">0 min total</span>
+        </div>
+        <div id="timeline-bar" class="timeline-bar"></div>
+        <div id="timeline-legend" class="timeline-legend"></div>
+      </section>
+
+      <section class="section">
+        <div class="table-header">
+          <span>Topic</span>
+          <span>From (min)</span>
+          <span>To (min)</span>
+          <span>Duration</span>
+          <span aria-hidden="true"></span>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          No topics defined yet. Pick a template above or click a quick-add topic below. Leave empty to use an over-time graph instead.
+        </div>
+
+        <div id="agenda-rows" class="agenda-rows"></div>
+
+        <div class="quick-add-bar">
+          <span class="section-label">Quick add:</span>
+          <button class="chip-btn quick-add" type="button" data-topic="Orientation">+ Orientation</button>
+          <button class="chip-btn quick-add" type="button" data-topic="Intro">+ Intro</button>
+          <button class="chip-btn quick-add" type="button" data-topic="Demo">+ Demo</button>
+          <button class="chip-btn quick-add" type="button" data-topic="Discussion">+ Discussion</button>
+          <button class="chip-btn quick-add" type="button" data-topic="Q&A">+ Q&amp;A</button>
+          <button class="chip-btn quick-add" type="button" data-topic="Wrap-up">+ Wrap-up</button>
+          <button class="chip-btn chip-btn-accent quick-add" type="button" data-topic="">+ Custom</button>
+        </div>
+      </section>
+
+      <p id="status-banner" class="banner hidden" role="status"></p>
+
+      <footer class="footer">
+        <button id="btn-clear" class="btn btn-text" type="button">Clear all</button>
+        <div class="footer-right">
+          <button id="btn-close" class="btn btn-tonal" type="button">Close</button>
+          <button id="btn-save" class="btn btn-primary" type="button">Save agenda</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="agenda.js"></script>
+</body>
+</html>

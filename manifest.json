@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Meet Session Recorder",
-  "version": "1.2.0",
-  "description": "Sign in with Google, track a live Meet session, and send 16-frame face crops and face-landmark data for engagement analysis.",
+  "version": "1.3.0",
+  "description": "Track live Google Meet sessions with host agenda timelines, participant attendance, and 16-frame + 52-landmark engagement analysis.",
   "minimum_chrome_version": "116",
   "action": {
     "default_popup": "popup.html",
@@ -26,6 +26,7 @@
   },
   "permissions": [
     "identity",
+    "identity.email",
     "storage",
     "tabs",
     "scripting",
